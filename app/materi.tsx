@@ -6,6 +6,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
 
 export default function Materi() {
   return (
@@ -48,7 +49,7 @@ export default function Materi() {
       </ScrollView>
 
       {/* Button */}
-      <Pressable style={styles.button}>
+      <Pressable style={styles.button} onPress={() => router.push('/quiz')}>
         <Text style={styles.buttonText}>Next</Text>
       </Pressable>
     </LinearGradient>
@@ -109,7 +110,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   button: {
-    backgroundColor: '#666',
+    backgroundColor: '#c62828',
     paddingVertical: 18,
     borderRadius: 40,
     alignItems: 'center',

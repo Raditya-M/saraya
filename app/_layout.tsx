@@ -27,6 +27,11 @@ export default function RootLayout() {
         <Stack.Screen name="congrats" options={{ headerShown: false }} />
         <Stack.Screen name="notifikasi" options={{ headerShown: false }} />
         <Stack.Screen name="roadmap" options={{ headerShown: false }} />
+        <Stack.Screen name="materi" options={{ headerShown: false }} />
+        <Stack.Screen name="quiz" options={{ headerShown: false }} />
+        <Stack.Screen name="congratulation" options={{ headerShown: false }} />
+        <Stack.Screen name="chat" options={{ headerShown: false }} />
+        <Stack.Screen name="track" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>

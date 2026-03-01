@@ -110,12 +110,12 @@ export default function HomeScreen() {
         <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
           <Text style={styles.sectionTitle}>Layanan Bisnis</Text>
           <View style={styles.servicesRow}>
-            <TouchableOpacity style={styles.serviceCard}>
+            <TouchableOpacity style={styles.serviceCard} onPress={() => router.push('/chat')}>
               <View style={styles.proBadge}><Text style={styles.proBadgeText}>Pro</Text></View>
               <Image source={require('@/assets/images/elve.png')} style={styles.serviceIcon} resizeMode="contain" />
               <Text style={styles.serviceLabel}>Chat Elve</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.serviceCard}>
+            <TouchableOpacity style={styles.serviceCard} onPress={() => router.push('/track')}>
               <View style={styles.proBadge}><Text style={styles.proBadgeText}>Pro</Text></View>
               <Image source={require('@/assets/images/bookeping.png')} style={styles.serviceIcon} resizeMode="contain" />
               <Text style={styles.serviceLabel}>Track Keuangan</Text>

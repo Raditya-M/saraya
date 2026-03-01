@@ -49,6 +49,8 @@ const TOPIK_ICON: Record<string, ImageSourcePropType> = {
   '12': require('@/assets/images/fotoduabelas.png'),
 }
 
+const CARD_SIZE = (width - 28 * 2 - 16) / 2
+
 export default function SurveyFour() {
   const [selected, setSelected] = useState<string[]>([])
 
@@ -72,8 +74,6 @@ export default function SurveyFour() {
     }
   }
 
-  const CARD_SIZE = (width - 28 * 2 - 12) / 2
-
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
@@ -83,7 +83,14 @@ export default function SurveyFour() {
         showsVerticalScrollIndicator={false}
       >
         {/* Logo */}
-        <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }], marginTop: height * 0.07 }}>
+        <Animated.View
+          style={{
+            opacity: fadeAnim,
+            transform: [{ translateY: slideAnim }],
+            marginTop: height * 0.07,
+            marginBottom: height * 0.04,
+          }}
+        >
           <SarayaLogo size={90} />
         </Animated.View>
 
@@ -101,12 +108,7 @@ export default function SurveyFour() {
         </Animated.View>
 
         {/* Grid */}
-        <Animated.View
-          style={[
-            styles.grid,
-            { opacity: fadeAnim },
-          ]}
-        >
+        <Animated.View style={[styles.grid, { opacity: fadeAnim }]}>
           {TOPIK_OPTIONS.map((item) => {
             const isActive = selected.includes(item.id)
             return (
@@ -122,10 +124,10 @@ export default function SurveyFour() {
                 onPress={() => toggleSelect(item.id)}
               >
                 <Image
-                    source={TOPIK_ICON[item.id]}
-                    style={styles.cardImage}
-                    resizeMode="contain"
-                  />
+                  source={TOPIK_ICON[item.id]}
+                  style={styles.cardImage}
+                  resizeMode="contain"
+                />
                 <Text style={[styles.cardLabel, isActive && styles.cardLabelActive]}>
                   {item.label}
                 </Text>
@@ -134,8 +136,7 @@ export default function SurveyFour() {
           })}
         </Animated.View>
 
-        {/* Space for button */}
-        <View style={{ height: 90 }} />
+        <View style={{ height: 100 }} />
       </ScrollView>
 
       {/* Tombol Lanjut */}
@@ -164,47 +165,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
   },
 
-  // Logo
-  logoContainer: {
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: '#A00000',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    elevation: 10,
-    marginTop: height * 0.07,
-    marginBottom: height * 0.04,
-  },
-  logoFace: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.9)',
-    marginBottom: 3,
-  },
-  logoLine: {
-    width: 1.5,
-    height: 15,
-    backgroundColor: 'rgba(255,255,255,0.9)',
-    borderRadius: 1,
-  },
-  logoCurve: {
-    width: 22,
-    height: 11,
-    borderBottomLeftRadius: 11,
-    borderBottomRightRadius: 11,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.9)',
-    borderTopWidth: 0,
-    marginTop: 2,
-  },
-
   // Question
   questionWrapper: {
     width: '100%',
@@ -228,23 +188,25 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
     width: '100%',
     justifyContent: 'space-between',
+    rowGap: 12,
+    columnGap: 12,
   },
   card: {
     borderRadius: 16,
     backgroundColor: '#F5F5F5',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     padding: 12,
+    paddingBottom: 14,
     borderWidth: 1.5,
     borderColor: 'transparent',
   },
   cardImage: {
     width: '75%',
     height: '60%',
-    marginBottom: 12,
+    marginBottom: 8,
   },
   cardActive: {
     backgroundColor: '#B22222',
@@ -252,10 +214,6 @@ const styles = StyleSheet.create({
   },
   cardDisabled: {
     opacity: 0.4,
-  },
-  cardIcon: {
-    fontSize: 36,
-    marginBottom: 8,
   },
   cardLabel: {
     fontSize: 13,
